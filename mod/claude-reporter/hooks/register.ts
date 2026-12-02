@@ -489,7 +489,7 @@ function readAgents($: Engine, r: Runtime, now: number): Promise<void> {
 
 /** Takes the folder the session moved to (place.ts decides); whether it moved. */
 async function followMove($: Engine, r: Runtime, hookCwd?: string): Promise<boolean> {
-  const { sessionCwd, moved } = await follow($, { cwd: r.state.cwd, projectRoot: r.state.projectRoot, sessionCwd: r.sessionCwd }, hookCwd);
+  const { sessionCwd, moved } = await follow($.session, $.process, { cwd: r.state.cwd, projectRoot: r.state.projectRoot, sessionCwd: r.sessionCwd }, hookCwd);
   r.sessionCwd = sessionCwd;
   if (moved !== null) r.state = setIdentity(r.state, moved);
   return moved !== null;
